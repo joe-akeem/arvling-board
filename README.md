@@ -14,9 +14,11 @@ This repository has everything you need to build the board yourself, and the sof
 | [`figures/`](figures/) | Printable figures and the script that adds base and sticker recess | moved |
 | `castle-ruin/` | The castle ruin: generator script, STL files for printing, wiring | planned, licence of the source model to be clarified |
 | `protocol/` | The protocol between board and game server: JSON Schema, examples, packages for Python and TypeScript | planned |
-| `docs/` | Build guide, published as a website; so far only the [glossary](docs/glossary.md) | planned |
+| [`docs/`](docs/) | Build guide, published as a website: [joe-akeem.github.io/arvling-board](https://joe-akeem.github.io/arvling-board/) | Raspberry Pi and readers so far |
 
 Code and file names moved over from the original project are still partly German; they will be translated.
+
+To preview the build guide locally: `uvx --with mkdocs-material mkdocs serve`, then open http://127.0.0.1:8000.
 
 The game server that runs the AI is not part of this repository. The board connects to it over the internet.
 

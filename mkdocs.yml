@@ -1,0 +1,58 @@
+site_name: Arvling Board
+site_description: Build the Arvling game board yourself
+site_url: https://joe-akeem.github.io/arvling-board/
+repo_url: https://github.com/joe-akeem/arvling-board
+repo_name: joe-akeem/arvling-board
+edit_uri: edit/main/docs/
+copyright: Guide and photos CC BY-NC-SA 4.0, software Apache 2.0. «Arvling» is a trademark.
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: brown
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: brown
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  features:
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Shopping list: shopping-list.md
+  - Build the board:
+      - 1. Raspberry Pi: build/01-raspberry-pi.md
+      - 2. Prepare the reader: build/02-prepare-reader.md
+      - 3. Connect the reader: build/03-connect-reader.md
+      - 4. Read chips: build/04-read-chips.md
+      - 5. Check the voltage: build/05-check-voltage.md
+      - 6. Solder the multiplexer: build/06-solder-multiplexer.md
+      - 7. Connect the multiplexer: build/07-connect-multiplexer.md
+      - 8. Reader behind the multiplexer: build/08-reader-behind-multiplexer.md
+      - 9. Power chain: build/09-power-chain.md
+  - Figures: figures.md
+  - Glossary: glossary.md

@@ -6,8 +6,8 @@ __pycache__/
 
 # Build output (pi-gen checkout, images, website)
 bau/
-build/
-site/
+/build/
+/site/
 *.img
 *.img.xz
 
