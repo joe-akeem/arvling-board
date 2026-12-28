@@ -10,5 +10,6 @@
   "leser_fehlt_4": "Der Leser unter Feld 4 antwortet nicht.",
   "leser_fehlt_5": "Der Leser unter Feld 5 antwortet nicht.",
   "aus": "Die Burgruine schläft jetzt ein. Bis bald!",
-  "einrichten": "Ich finde kein WLAN. Verbindet ein Handy mit dem WLAN Arvling Burgruine, dann zeigt es euch, wie es weitergeht."
+  "einrichten": "Ich finde kein WLAN. Verbindet ein Handy mit dem WLAN Arvling Burgruine, dann zeigt es euch, wie es weitergeht.",
+  "software_alt": "Die Software der Burgruine ist zu alt für arvling.com. Bitte spielt das neue Image auf, wie es in der Bauanleitung steht."
 }

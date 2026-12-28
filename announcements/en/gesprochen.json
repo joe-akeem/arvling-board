@@ -10,5 +10,6 @@
   "leser_fehlt_4": "The reader under field 4 doesn't answer.",
   "leser_fehlt_5": "The reader under field 5 doesn't answer.",
   "aus": "The castle ruin is going to sleep now. See you soon!",
-  "einrichten": "I can't find any Wi-Fi. Connect a phone to the Wi-Fi network Arvling Burgruine, and it will show you what to do next."
+  "einrichten": "I can't find any Wi-Fi. Connect a phone to the Wi-Fi network Arvling Burgruine, and it will show you what to do next.",
+  "software_alt": "The castle ruin's software is too old for arvling.com. Please install the new image as the build guide describes."
 }
