@@ -17,7 +17,7 @@ jobs:
     permissions:
       contents: write # the release
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Versions match the tag
         id: version
         run: |
@@ -28,9 +28,9 @@ jobs:
           [ "$version" = "$python" ] && [ "$version" = "$npm" ] || { echo "::error::versions differ"; exit 1; }
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "protocol=$(sed -n 's/^VERSION = \([0-9]*\)$/\1/p' protocol/arvling_protocol/__init__.py)" >> "$GITHUB_OUTPUT"
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v10
       - run: uv run --locked pytest -q
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - name: npm package
