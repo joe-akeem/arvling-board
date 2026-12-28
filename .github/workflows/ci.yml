@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Board software and protocol (Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --locked pytest -q
+
+  npm:
+    name: Protocol package (npm)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: protocol/npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: npm pack # builds dist/ and checks every example against its type
+
+  shellcheck:
+    name: Shell scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: >-
+          shellcheck -x pi/image/bauen.sh pi/image/stage-arvling/prerun.sh
+          pi/image/stage-arvling/00-arvling/01-run.sh pi/image/stage-arvling/00-arvling/files/reader-test

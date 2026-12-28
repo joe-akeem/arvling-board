@@ -1,0 +1,56 @@
+name: Protocol packages
+
+# A tag protocol-v<version> (e.g. protocol-v1.0.2) publishes the npm package as a file in a release of that tag; the
+# Python package is installed straight from the tag. The version in the tag, protocol/pyproject.toml and
+# protocol/npm/package.json must be the same. Not the latest release: that stays the board image.
+
+on:
+  push:
+    tags: ["protocol-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # the release
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versions match the tag
+        id: version
+        run: |
+          version="${GITHUB_REF_NAME#protocol-v}"
+          python=$(sed -n 's/^version = "\([^"]*\)".*/\1/p' protocol/pyproject.toml)
+          npm=$(node -p 'require("./protocol/npm/package.json").version')
+          echo "tag $version, pyproject.toml $python, package.json $npm"
+          [ "$version" = "$python" ] && [ "$version" = "$npm" ] || { echo "::error::versions differ"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "protocol=$(sed -n 's/^VERSION = \([0-9]*\)$/\1/p' protocol/arvling_protocol/__init__.py)" >> "$GITHUB_OUTPUT"
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --locked pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: npm package
+        working-directory: protocol/npm
+        run: |
+          npm ci --no-audit --no-fund
+          npm pack
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          PROTOCOL: ${{ steps.version.outputs.protocol }}
+        run: |
+          cat > notes.md <<NOTES
+          Protocol version $PROTOCOL. Packages for boards and servers:
+
+          - Python: \`pip install "arvling-protocol[validate] @ git+https://github.com/${GITHUB_REPOSITORY}@${GITHUB_REF_NAME}#subdirectory=protocol"\`
+          - TypeScript: \`npm install https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/arvling-protocol-${VERSION}.tgz\`
+
+          See [Protocol](https://joe-akeem.github.io/arvling-board/protocol/). The board image is in the latest \`v…\` release.
+          NOTES
+          gh release create "$GITHUB_REF_NAME" "protocol/npm/arvling-protocol-${VERSION}.tgz" \
+            --verify-tag --latest=false --title "Protocol $VERSION" --notes-file notes.md

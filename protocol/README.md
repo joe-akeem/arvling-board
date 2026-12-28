@@ -45,6 +45,6 @@ import { PROTOCOL_VERSION, examples, type ServerToBoxEvent } from '@arvling/prot
 
 One type per message (`SayEvent`, `FigurePlacedEvent`, `SessionRequest`, …) and the unions `BoxToServerEvent` and `ServerToBoxEvent`. The types list only the fields the protocol defines; at runtime a board still ignores fields it does not know. Build it with `npm install && npm pack` in `npm/`: `build.mjs` writes `dist/` and checks with `tsc` that every example matches its type.
 
-Tags `protocol-v<version>` (e.g. `protocol-v1.0.1`, the version in `pyproject.toml` and `npm/package.json`) mark releases of this package, separately from the tags of the board image.
+Tags `protocol-v<version>` (e.g. `protocol-v1.0.1`, the version in `pyproject.toml` and `npm/package.json`) mark releases of this package, separately from the tags of the board image. Pushing such a tag runs [`protocol.yml`](../.github/workflows/protocol.yml): it checks that the three versions are the same, runs the tests and publishes the npm package in a release of the tag (not marked as latest, that stays the board image). `protocol-v1.0.0` and `protocol-v1.0.1` were released by hand.
 
 Field names and values are partly German (`slot`, `tag_uid`, but `gehoert`, `meldung`, `zweck`), as they grew in the first version of the game server. They are part of protocol version 1 and change only with a new version.

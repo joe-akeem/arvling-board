@@ -6,12 +6,21 @@ One image for every board, self-built or bought: Raspberry Pi OS Lite (64-bit, t
 pi/image/bauen.sh
 ```
 
-Needs Docker (privileged containers, loop devices). On arm64 (Apple silicon, arm64 Linux) without emulation, otherwise with qemu. Takes about 10 minutes on arm64; the image is just under 600 MB. `bauen.sh` fetches pi-gen at the fixed tag `PI_GEN_TAG` into `bau/pi-gen` (not in git), copies the stage and the files from this repository into it and writes `bau/arvling-box-<date>.img.xz`. For a newer Raspberry Pi OS, raise the tag.
+Needs Docker (privileged containers, loop devices). On arm64 (Apple silicon, arm64 Linux) without emulation, otherwise with qemu. Takes about 10 minutes on arm64; the image is just under 600 MB. `bauen.sh` fetches pi-gen at the fixed tag `PI_GEN_TAG` into `bau/pi-gen` (not in git), copies the stage and the files from this repository into it and writes `bau/arvling-box-<version>.img.xz` (version from `ARVLING_VERSION`, otherwise today's date; it also goes into `/opt/arvling/VERSION`). For a newer Raspberry Pi OS, raise the tag.
 
 ## Download
 
 Every [release](https://github.com/joe-akeem/arvling-board/releases) has the image and its SHA-256 checksum. The newest image is always at
-`https://github.com/joe-akeem/arvling-board/releases/latest/download/arvling-box.img.xz`, so the file name in a release stays the same; the date is in the tag (`v2026.12.28`) and on the board in `/opt/arvling/VERSION`. So far releases are built by hand; GitHub Actions will take over.
+`https://github.com/joe-akeem/arvling-board/releases/latest/download/arvling-box.img.xz`, so the file name in a release stays the same; the date is in the tag (`v2026.12.28`) and on the board in `/opt/arvling/VERSION`.
+
+## Releases
+
+GitHub Actions builds them ([`image.yml`](../../.github/workflows/image.yml)), on an arm64 runner without emulation:
+
+- **Tag `v<year>.<month>.<day>`** (e.g. `v2027.01.15`, a second one on the same day `v2027.01.15.2`): tests, image with that version, then a release marked as latest with `arvling-box.img.xz` and `arvling-box.img.xz.sha256`.
+- **Started by hand** (Actions → Board image → Run workflow): only builds; the image is a workflow artifact for 5 days, to try it on a Pi before tagging.
+
+The first release, `v2026.12.28`, was built by hand (its `VERSION` reads `2026-12-28`).
 
 ## What's in it
 

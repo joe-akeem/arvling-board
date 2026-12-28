@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds the SD card image of the board with pi-gen (pi/image/README.md): Raspberry Pi OS Lite (64-bit) with the
 # board service, Wi-Fi setup over a hotspot and the reader test. Needs Docker; on arm64 (Apple silicon, arm64 Linux)
-# without emulation. Result: pi/image/bau/arvling-box-<date>.img.xz
+# without emulation. Result: pi/image/bau/arvling-box-<version>.img.xz (version: ARVLING_VERSION, else today's date)
 set -euo pipefail
 
 PI_GEN_TAG=2026-12-24-raspios-trixie-arm64  # Stand von Raspberry Pi OS, auf dem das Image aufbaut
@@ -24,6 +24,7 @@ cp -r "$hier/stage-arvling" "$pigen/stage-arvling"
 touch "$pigen/stage2/SKIP_IMAGES"
 # Manche Docker-Hosts (z.B. in einer Sandbox) melden ein freies Loop-Device ohne Gerätedatei als «/dev/loop0 (lost)»;
 # pi-gen legt die Datei an, kommt aber mit dem Zusatz nicht zurecht
+# shellcheck disable=SC2016 # $(…) gehört in den Text von pi-gen, nicht in diese Shell
 sed -i.orig 's|loopdev="$(losetup -f)"|loopdev="$(losetup -f \| cut -d" " -f1)"|' "$pigen/scripts/common"
 
 dateien="$pigen/stage-arvling/00-arvling/files"
@@ -33,7 +34,7 @@ cp "$repo"/src/arvling_box/*.py "$ziel/src/arvling_box/"
 cp -r "$repo/announcements" "$ziel/"
 cp "$repo/pi/reader_test.py" "$ziel/"
 cp "$repo/pi/arvling-box.service" "$repo/pi/arvling-einrichtung.service" "$repo/pi/arvling-box.env" "$dateien/"
-version="$(date +%Y-%m-%d)"
+version="${ARVLING_VERSION:-$(date +%Y-%m-%d)}"  # die CI setzt es aus dem Tag (v2027.01.15 → 2027.01.15)
 echo "$version" > "$ziel/VERSION"
 
 # FIRST_USER_PASS verlangt pi-gen, damit der Benutzer pi ohne Assistenten beim ersten Start bleibt. Das Passwort

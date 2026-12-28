@@ -1,0 +1,81 @@
+name: Board image
+
+# A tag v<year>.<month>.<day> (e.g. v2027.01.15) builds the SD card image with pi-gen and publishes it as the latest
+# release: arvling-box.img.xz and its checksum, always under the same file name. Started by hand, it only builds and
+# keeps the image as a workflow artifact for a few days (to try it before tagging).
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --locked pytest -q
+
+  image:
+    needs: test
+    runs-on: ubuntu-24.04-arm # arm64 like the Pi: pi-gen runs without emulation
+    timeout-minutes: 120
+    permissions:
+      contents: write # the release
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space # pi-gen needs about 15 GB
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
+      - name: Version
+        id: version
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = tag ]; then
+            version="${GITHUB_REF_NAME#v}"
+            [[ "$version" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]{2}(\.[0-9]+)?$ ]] || { echo "::error::tag $GITHUB_REF_NAME is not v<year>.<month>.<day>"; exit 1; }
+          else
+            version="$(date +%Y.%m.%d)-dev"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Build image
+        env:
+          ARVLING_VERSION: ${{ steps.version.outputs.version }}
+        run: pi/image/bauen.sh
+      - name: Checksum
+        run: |
+          mv pi/image/bau/arvling-box-*.img.xz arvling-box.img.xz
+          sha256sum arvling-box.img.xz > arvling-box.img.xz.sha256
+          cat arvling-box.img.xz.sha256
+          ls -lh arvling-box.img.xz
+      - uses: actions/upload-artifact@v4
+        if: github.ref_type != 'tag'
+        with:
+          name: arvling-box-${{ steps.version.outputs.version }}
+          path: arvling-box.img.xz*
+          retention-days: 5
+          compression-level: 0
+      - name: Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<NOTES
+          SD card image of the Arvling board, version ${{ steps.version.outputs.version }}, built by GitHub Actions from ${GITHUB_SHA::7}.
+
+          - Raspberry Pi OS Lite (64-bit), hostname \`arvling-box\`, I2C on
+          - board service with start-up announcements and Wi-Fi setup over the hotspot \`Arvling-Burgruine\`
+          - \`reader-test\` for the NFC readers
+          - SSH on, user \`pi\` without a password until you set one on the setup page
+
+          SHA-256: \`$(cut -d' ' -f1 arvling-box.img.xz.sha256)\`
+
+          How to use it: [build guide, step 1](https://joe-akeem.github.io/arvling-board/build/01-raspberry-pi/).
+          NOTES
+          gh release create "$GITHUB_REF_NAME" arvling-box.img.xz arvling-box.img.xz.sha256 \
+            --verify-tag --latest --title "Board image ${{ steps.version.outputs.version }}" --notes-file notes.md
+
