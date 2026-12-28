@@ -29,6 +29,8 @@ This guide takes you from a bare Raspberry Pi to the finished castle ruin: what 
 
 Figures: [print, paint and play your own Arvlinge](figures.md).
 
+Building your own board or server? The [protocol](protocol.md) describes how a board talks to the game server.
+
 Words like *skald*, *field* or *multiplexer* are explained in the [glossary](glossary.md).
 
 ## Licence

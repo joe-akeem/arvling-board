@@ -1,0 +1,20 @@
+{
+  "type": "state",
+  "phase": "spielen",
+  "figuren": {
+    "2": "Nala"
+  },
+  "chips": {
+    "2": "04A3B2C1D0E5F6"
+  },
+  "gehoben": [],
+  "spricht": null,
+  "pause": false,
+  "alle_ruhen": false,
+  "leiter": {
+    "slot": 1,
+    "art": "abenteuer",
+    "weg": false
+  },
+  "beschaeftigt": false
+}

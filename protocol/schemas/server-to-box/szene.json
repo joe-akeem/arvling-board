@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/server-to-box/szene.json",
+  "title": "New scene",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "szene"
+    },
+    "nummer": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "titel": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "nummer",
+    "titel"
+  ]
+}

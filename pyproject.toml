@@ -15,7 +15,13 @@ readers = [  # NFC readers on the Pi (PN532 over an I2C multiplexer TCA9548A)
 ]
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = [
+    "pytest>=8",
+    "arvling-protocol[validate]",  # protocol/, tested here together with the board software
+]
+
+[tool.uv.sources]
+arvling-protocol = { path = "protocol", editable = true }
 
 [build-system]
 requires = ["uv_build>=0.11.26,<0.12.0"]

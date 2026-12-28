@@ -1,0 +1,22 @@
+[project]
+name = "arvling-protocol"
+version = "1.0.0"  # major = protocol version (arvling_protocol.VERSION)
+description = "Protocol between an Arvling game board and the game server: JSON Schemas, examples, validation"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+validate = ["jsonschema>=4.18"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["arvling_protocol"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"schemas" = "arvling_protocol/schemas"
+"examples" = "arvling_protocol/examples"

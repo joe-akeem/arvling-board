@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/server-to-box/fortschritt.json",
+  "title": "Reward",
+  "description": "Reward at the end of an adventure. The server stores it in the portal; the board only shows the messages.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "fortschritt"
+    },
+    "name": {
+      "type": "string"
+    },
+    "figur": {
+      "type": "object"
+    },
+    "meldungen": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tag_uid": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stufe": {
+      "type": "string"
+    },
+    "belohnung": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "type",
+    "name",
+    "meldungen"
+  ]
+}

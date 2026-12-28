@@ -1,0 +1,15 @@
+{
+  "type": "fortschritt",
+  "name": "Nala",
+  "figur": {
+    "name": "Nala"
+  },
+  "meldungen": [
+    "Nala ist jetzt auf Stufe 3."
+  ],
+  "tag_uid": "04A3B2C1D0E5F6",
+  "stufe": "abenteurer",
+  "belohnung": {
+    "spieler": "Nala"
+  }
+}

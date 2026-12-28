@@ -1,0 +1,8 @@
+{
+  "type": "say",
+  "text": "Stellt einen Skalden auf, dann beginnt das Abenteuer.",
+  "voice": "box",
+  "stimmung": null,
+  "sprache": "de",
+  "skalde": null
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/server-to-box/hoeren_an.json",
+  "title": "Start recording",
+  "description": "A lifted figure may speak: stop speaking at once, play a short sound and record, with about 0.5 s taken from a buffer that runs all the time.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "hoeren_an"
+    },
+    "slot": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Field on the board, counted from 1. On the castle ruin field 1 is the skald's."
+    },
+    "name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "slot",
+    "name"
+  ]
+}

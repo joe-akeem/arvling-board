@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/server-to-box/start.json",
+  "title": "Adventure begins",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "start"
+    },
+    "titel": {
+      "type": "string"
+    },
+    "stufe": {
+      "type": "string",
+      "description": "Age level"
+    }
+  },
+  "required": [
+    "type",
+    "titel",
+    "stufe"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/server-to-box/led.json",
+  "title": "Light",
+  "description": "Light a field (slot) or the whole board (slot null).",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "led"
+    },
+    "slot": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "color": {
+      "type": "string"
+    },
+    "effect": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "slot",
+    "color",
+    "effect"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "request_roll",
+  "slot": 2,
+  "name": "Nala",
+  "color": "blau",
+  "nummer": 1,
+  "anzahl": 1,
+  "zweck": "probe",
+  "worum": "Flink · ob du über den Bach springen kannst",
+  "wuerfel": "W20",
+  "min": 1,
+  "max": 20
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/server-to-box/say.json",
+  "title": "Say something",
+  "description": "The board says text: voice box is the board itself (hints), erzaehler the skald telling the story. Play audio in order; without audio, read the text yourself.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "say"
+    },
+    "text": {
+      "type": "string"
+    },
+    "voice": {
+      "type": "string",
+      "description": "box or erzaehler"
+    },
+    "sprache": {
+      "type": "string",
+      "description": "de or en"
+    },
+    "stimmung": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mood of the scene"
+    },
+    "skalde": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Which skald speaks a box sentence; null for none"
+    },
+    "abschnitte": {
+      "type": "array",
+      "description": "The text split by speaker (wer: name of a character, null for the narrator)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "wer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "text",
+          "wer"
+        ]
+      }
+    },
+    "audio": {
+      "type": "array",
+      "description": "The text as speech, sentence by sentence. Missing when the server has no speech output.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Path of the WAV on the same server"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "text"
+        ]
+      }
+    }
+  },
+  "required": [
+    "type",
+    "text",
+    "voice"
+  ]
+}

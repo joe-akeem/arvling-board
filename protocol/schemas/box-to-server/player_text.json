@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/box-to-server/player_text.json",
+  "title": "Typed input",
+  "description": "For tests and the simulator: text instead of a recording, handled like a recognised recording.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "player_text"
+    },
+    "slot": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Field on the board, counted from 1. On the castle ruin field 1 is the skald's."
+    },
+    "text": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "slot",
+    "text"
+  ]
+}

@@ -55,4 +55,5 @@ nav:
       - 8. Reader behind the multiplexer: build/08-reader-behind-multiplexer.md
       - 9. Power chain: build/09-power-chain.md
   - Figures: figures.md
+  - Protocol: protocol.md
   - Glossary: glossary.md

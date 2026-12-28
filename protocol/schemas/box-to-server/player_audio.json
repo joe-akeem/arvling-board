@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/box-to-server/player_audio.json",
+  "title": "Recording of a player",
+  "description": "The whole recording after hoeren_aus, with the field from hoeren_aus. The server turns it into text and answers with gehoert.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "player_audio"
+    },
+    "slot": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Field on the board, counted from 1. On the castle ruin field 1 is the skald's."
+    },
+    "wav": {
+      "type": "string",
+      "contentEncoding": "base64",
+      "contentMediaType": "audio/wav",
+      "description": "WAV, mono, base64"
+    }
+  },
+  "required": [
+    "type",
+    "slot",
+    "wav"
+  ]
+}

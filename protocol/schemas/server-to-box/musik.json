@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/server-to-box/musik.json",
+  "title": "Music",
+  "description": "Music on while the skald plans the adventure; null fades it out. Quieter under speech.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "musik"
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "type",
+    "name"
+  ]
+}

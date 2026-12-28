@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/box-to-server/figure_placed.json",
+  "title": "Figure placed",
+  "description": "A figure or a skald was put on a field. The board only sends the UID of the chip; the server asks the portal what it is. The online board places figures by their ID in the portal instead (figur_id).",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "figure_placed"
+    },
+    "slot": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Field on the board, counted from 1. On the castle ruin field 1 is the skald's."
+    },
+    "tag_uid": {
+      "type": "string",
+      "minLength": 1,
+      "description": "UID of the NFC chip, hex"
+    },
+    "figur_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Online board only: ID of the figure in the portal"
+    }
+  },
+  "required": [
+    "type",
+    "slot"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "tag_uid"
+      ]
+    },
+    {
+      "required": [
+        "figur_id"
+      ]
+    }
+  ]
+}

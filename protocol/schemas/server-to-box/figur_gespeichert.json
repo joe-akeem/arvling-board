@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/server-to-box/figur_gespeichert.json",
+  "title": "Reward stored",
+  "description": "The reward is stored in the portal.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "figur_gespeichert"
+    },
+    "tag_uid": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "tag_uid",
+    "name"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/server-to-box/hoeren_aus.json",
+  "title": "Stop recording",
+  "description": "Stop and send the recording as player_audio with this slot (for zurueck the field the figure stands on now).",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "hoeren_aus"
+    },
+    "slot": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Field on the board, counted from 1. On the castle ruin field 1 is the skald's."
+    },
+    "name": {
+      "type": "string"
+    },
+    "grund": {
+      "enum": [
+        "zurueck",
+        "zu_lange",
+        "pause",
+        "ende"
+      ]
+    }
+  },
+  "required": [
+    "type",
+    "slot",
+    "name",
+    "grund"
+  ]
+}

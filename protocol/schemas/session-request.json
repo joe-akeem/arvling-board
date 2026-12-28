@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/session-request.json",
+  "title": "Open a session (POST /sessions)",
+  "description": "Body of POST /sessions. A board identifies itself with box_id and code; the online board in the browser with a ticket from the portal. Without either (tests, scripts) only on a server that allows it.",
+  "type": "object",
+  "properties": {
+    "box_id": {
+      "type": "string",
+      "description": "Box ID from the label underneath the board"
+    },
+    "code": {
+      "type": "string",
+      "description": "Code from the same label"
+    },
+    "ticket": {
+      "type": "string",
+      "description": "One-time ticket from the portal (online board in the browser)"
+    },
+    "protocol": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Protocol version the client speaks. Missing means 1."
+    },
+    "version": {
+      "type": "string",
+      "description": "Software version of the client, e.g. the date of the board image. Only for logs and support."
+    }
+  },
+  "required": []
+}

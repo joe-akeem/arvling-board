@@ -23,8 +23,8 @@ class Uhr:
 class Attrappe:
     """Netz und Server nach Zeitplan: `ab` sagt, ab welcher Sekunde etwas geht."""
 
-    def __init__(self, uhr, netz_ab=0.0, server_ab=0.0, fehlend=(), gekoppelt=True, hotspot=None):
-        self.uhr, self.netz_ab, self.server_ab = uhr, netz_ab, server_ab
+    def __init__(self, uhr, netz_ab=0.0, server_ab=0.0, fehlend=(), gekoppelt=True, hotspot=None, alt_bis=0.0):
+        self.uhr, self.netz_ab, self.server_ab, self.alt_bis = uhr, netz_ab, server_ab, alt_bis
         self.hotspot = hotspot  # (von, bis): so lange läuft der Hotspot zum Einrichten
         self.fehlend, self.gekoppelt = list(fehlend), gekoppelt
         self.anmeldungen = 0
@@ -42,6 +42,8 @@ class Attrappe:
         self.anmeldungen += 1
         if self.uhr() < self.server_ab:
             raise ServerWeg("409: Portal nicht erreichbar")
+        if self.uhr() < self.alt_bis:
+            raise start.SoftwareAlt("426: Protokoll 1 wird nicht mehr unterstützt")
         return {"id": "abc", "box": {"id": "BOX1", "gekoppelt": self.gekoppelt}}
 
 
@@ -156,3 +158,30 @@ def test_lautsprecher_spielt_datei_oder_bleibt_still(tmp_path, monkeypatch):
     l.sage("bereit")
     l.sage("kein_netz")  # keine Datei, kein espeak-ng: still
     assert [b[-1] for b in gespielt] == [str(tmp_path / "klang.wav"), str(datei)]
+
+
+def test_software_zu_alt_sagt_es(uhr):
+    _, sprecher = lauf(uhr, alt_bis=3600)
+    assert sprecher.nur()[:2] == ["klang", "software_alt"]
+    assert sprecher.nur().count("software_alt") == start.WIEDERHOLUNGEN
+
+
+def test_anmeldung_mit_protokollversion_passt_zum_schema():
+    import arvling_protocol
+
+    assert start.PROTOKOLL == arvling_protocol.VERSION
+    daten = start.anmeldung("K7Q4-2M9X", "4821-7730")
+    arvling_protocol.validate(daten, "session-request")
+    assert daten["protocol"] == arvling_protocol.VERSION
+    assert daten["version"]  # «dev» aus dem Repo, im Image das Datum
+
+
+def test_426_heisst_software_zu_alt(monkeypatch):
+    import urllib.error
+
+    def urlopen(anfrage, timeout):
+        raise urllib.error.HTTPError(anfrage.full_url, 426, "Upgrade Required", {}, io.BytesIO(b"zu alt"))
+
+    monkeypatch.setattr(start.urllib.request, "urlopen", urlopen)
+    with pytest.raises(start.SoftwareAlt):
+        start.Pi("http://server.invalid", "BOX1", "code").anmelden()

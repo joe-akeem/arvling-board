@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/server-to-box/sound.json",
+  "title": "Sound",
+  "description": "A short sound, e.g. nachdenken while the server thinks.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "sound"
+    },
+    "name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "name"
+  ]
+}

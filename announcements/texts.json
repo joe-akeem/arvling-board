@@ -19,6 +19,10 @@
     "de": "Ich erreiche arvling.com gerade nicht. Ich versuche es weiter.",
     "en": "I can't reach arvling.com right now. I'll keep trying."
   },
+  "software_alt": {
+    "de": "Die Software der Burgruine ist zu alt für arvling.com. Bitte spielt das neue Image auf, wie es in der Bauanleitung steht.",
+    "en": "The castle ruin's software is too old for arvling.com. Please install the new image as the build guide describes."
+  },
   "leser_keine": {
     "de": "Ich finde keinen einzigen Leser. Bitte prüft die Kabel im Inneren der Burgruine.",
     "en": "I can't find a single reader. Please check the cables inside the castle ruin."

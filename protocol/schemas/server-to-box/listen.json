@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/server-to-box/listen.json",
+  "title": "Waiting for an answer",
+  "description": "slot and name null: everybody may answer. Otherwise the field of the figure that was asked lights up. With frei any figure may answer: whoever lifts it speaks.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "listen"
+    },
+    "slot": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "optionen": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Choices, already read out in the say before"
+    },
+    "frei": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "type",
+    "slot",
+    "name"
+  ]
+}

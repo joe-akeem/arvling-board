@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/server-to-box/uebernommen.json",
+  "title": "Taken over",
+  "description": "The same board opened another session. The server closes this WebSocket with code 4409 right after; do not reconnect.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "uebernommen"
+    }
+  },
+  "required": [
+    "type"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/server-to-box/request_roll.json",
+  "title": "Somebody has to roll",
+  "description": "The board has said who rolls. dice_rolled brings the sum.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "request_roll"
+    },
+    "slot": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "name": {
+      "type": "string"
+    },
+    "color": {
+      "type": "string",
+      "description": "Colour of the player's field"
+    },
+    "nummer": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Which roll of anzahl"
+    },
+    "anzahl": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "How many rolls (2 with advantage or disadvantage)"
+    },
+    "zweck": {
+      "enum": [
+        "probe",
+        "angriff",
+        "initiative",
+        "schaden",
+        "heilung"
+      ]
+    },
+    "worum": {
+      "type": "string",
+      "description": "What it is about, for a display"
+    },
+    "wuerfel": {
+      "type": "string",
+      "description": "Dice, e.g. W20 or 2W6+3 (German notation, W = die)"
+    },
+    "min": {
+      "type": "integer"
+    },
+    "max": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "type",
+    "slot",
+    "name",
+    "nummer",
+    "anzahl",
+    "zweck",
+    "wuerfel",
+    "min",
+    "max"
+  ]
+}

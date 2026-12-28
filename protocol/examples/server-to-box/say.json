@@ -1,0 +1,13 @@
+{
+  "type": "say",
+  "text": "Der Nebel lichtet sich. Vor euch liegt die alte Mühle. Nala, was tust du?",
+  "voice": "erzaehler",
+  "stimmung": "geheimnisvoll",
+  "sprache": "de",
+  "audio": [
+    {
+      "url": "/sessions/9b2f6c1d8e4a4f7b9c3d2e1f0a5b6c7d/stimme/12?lauf=1",
+      "text": "Der Nebel lichtet sich."
+    }
+  ]
+}

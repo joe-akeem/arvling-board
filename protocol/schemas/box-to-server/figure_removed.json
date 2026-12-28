@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/box-to-server/figure_removed.json",
+  "title": "Figure lifted or taken away",
+  "description": "During an adventure, lifting a figure means it wants to speak (see hoeren_an). After 30 s it counts as gone until it is back.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "figure_removed"
+    },
+    "slot": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Field on the board, counted from 1. On the castle ruin field 1 is the skald's."
+    },
+    "tag_uid": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "slot"
+  ]
+}

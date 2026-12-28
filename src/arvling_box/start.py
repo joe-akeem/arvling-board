@@ -8,6 +8,8 @@ er die Leser (einmal), dann Netz, Spielserver und Kopplung (bis es geht):
   Figur wieder, und nach dem Koppeln im Portal spielt die Box sofort)
 - Hotspot zum Einrichten an (`einrichtung.py`, ohne bekanntes WLAN): sagt, mit welchem WLAN sich das Handy
   verbinden soll, ohne die Frist abzuwarten
+- Software zu alt für den Spielserver (HTTP 426, Protokollversion in `protocol/`): eigene Ansage, sonst wie «Server
+  weg»
 - kein Netz (erst nach `NETZ_FRIST`, WLAN braucht nach dem Booten etwas) oder Server nicht erreichbar: eigene Ansage,
   höchstens `WIEDERHOLUNGEN` Mal im Abstand von `WIEDERHOLEN_NACH`, danach prüft die Box still weiter; geht es
   wieder, kommt die Ansage «bereit»
@@ -22,6 +24,7 @@ import urllib.error
 import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Protocol
 
 from arvling_box import einrichtung
@@ -34,10 +37,23 @@ PAUSE = 5.0  # zwischen zwei Versuchen
 WIEDERHOLEN_NACH = 120.0
 WIEDERHOLUNGEN = 3
 ZEIT_ANMELDEN = 20.0  # die Anmeldung fragt das Portal, das dauert manchmal etwas
+PROTOKOLL = 1  # Version des Protokolls (protocol/, arvling_protocol.VERSION), geht mit der Anmeldung zum Spielserver
+VERSION_DATEI = Path(__file__).resolve().parents[2] / "VERSION"  # im Image /opt/arvling/VERSION (Datum des Images)
+
+
+def software_version() -> str:
+    try:
+        return VERSION_DATEI.read_text(encoding="utf-8").strip() or "dev"
+    except OSError:
+        return "dev"  # aus dem Repo gestartet
 
 
 class ServerWeg(Exception):
     """Spielserver nicht erreichbar, oder er kann die Box gerade nicht anmelden (Portal weg, 409)."""
+
+
+class SoftwareAlt(ServerWeg):
+    """Der Spielserver spricht die Protokollversion der Box nicht mehr (HTTP 426): Nur ein neues Image hilft."""
 
 
 class Pruefer(Protocol):
@@ -69,7 +85,7 @@ def _verbinden(pruefer: Pruefer) -> tuple[str, dict | None]:
         sitzung = pruefer.anmelden()
     except ServerWeg as fehler:
         log.warning("Spielserver: %s", fehler)
-        return "server_weg", None
+        return ("software_alt" if isinstance(fehler, SoftwareAlt) else "server_weg"), None
     gekoppelt = (sitzung.get("box") or {}).get("gekoppelt", True)
     return ("bereit" if gekoppelt else "nicht_gekoppelt"), sitzung
 
@@ -116,6 +132,11 @@ def starten(pruefer: Pruefer, sprecher: Sprecher, uhr: Callable[[], float] = tim
             ansage(zustand)
             gesagt, gesagt_um = gesagt + 1, uhr()
         schlafen(PAUSE)
+
+
+def anmeldung(box_id: str, code: str) -> dict:
+    """Body von POST /sessions (protocol/schemas/session-request.json)."""
+    return {"box_id": box_id, "code": code, "protocol": PROTOKOLL, "version": software_version()}
 
 
 class Pi:
@@ -171,13 +192,15 @@ class Pi:
     def anmelden(self) -> dict:
         if not self.box_id:  # frisch aus dem Image, ohne Box-ID: wie eine nicht gekoppelte Box
             return {"box": {"gekoppelt": False}}
-        daten = json.dumps({"box_id": self.box_id, "code": self.code}).encode()
+        daten = json.dumps(anmeldung(self.box_id, self.code)).encode()
         anfrage = urllib.request.Request(f"{self.server}/sessions", data=daten, method="POST",
                                          headers={"Content-Type": "application/json"})  # fmt: skip
         try:
             with urllib.request.urlopen(anfrage, timeout=ZEIT_ANMELDEN) as antwort:
                 return json.loads(antwort.read())
         except urllib.error.HTTPError as fehler:  # 409: Portal weg oder falscher Code (steht im Text)
+            if fehler.code == 426:
+                raise SoftwareAlt(f"426: {fehler.read().decode(errors='replace')[:300]}") from None
             raise ServerWeg(f"{fehler.code}: {fehler.read().decode(errors='replace')[:300]}") from None
         except (urllib.error.URLError, OSError, ValueError) as fehler:
             raise ServerWeg(str(fehler)) from None

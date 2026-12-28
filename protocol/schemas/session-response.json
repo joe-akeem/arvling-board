@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/session-response.json",
+  "title": "Session opened (response to POST /sessions)",
+  "description": "The session ID is the key to the session: the client opens the WebSocket /sessions/{id}/ws with it.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Protocol version of the server"
+    },
+    "box": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "The board as the portal knows it; null without a board",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gekoppelt": {
+          "type": "boolean",
+          "description": "false: the board is not linked to an account yet"
+        }
+      }
+    },
+    "hinweis": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Note for the people at the table (German or English), e.g. why another model narrates"
+    }
+  },
+  "required": [
+    "id"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/server-to-box/gehoert.json",
+  "title": "Understood",
+  "description": "What the server understood from player_audio. Empty text: nothing understood.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "gehoert"
+    },
+    "slot": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "text": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "slot",
+    "name",
+    "text"
+  ]
+}

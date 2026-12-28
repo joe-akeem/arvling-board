@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/box-to-server/dice_rolled.json",
+  "title": "Die rolled",
+  "description": "A die was rolled. Without value the server rolls. At the table people can also say the number; the server then reads it from the recording.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "dice_rolled"
+    },
+    "value": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "description": "Sum the dice show"
+    },
+    "die_id": {
+      "type": "string",
+      "description": "Which die, if there are several"
+    }
+  },
+  "required": [
+    "type"
+  ]
+}

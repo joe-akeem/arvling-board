@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/server-to-box/meldung.json",
+  "title": "Message",
+  "description": "A result or hint for a display (roll, check, fight, health, hint, error). A board without a screen may ignore it.",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "meldung"
+    },
+    "art": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "art",
+    "text"
+  ]
+}

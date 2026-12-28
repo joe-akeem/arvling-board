@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://joe-akeem.github.io/arvling-board/protocol/v1/server-to-box/state.json",
+  "title": "State of the round",
+  "description": "Sent after connecting and after every change. A board without a screen may ignore it. Field numbers are object keys (strings).",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "state"
+    },
+    "phase": {
+      "type": "string"
+    },
+    "figuren": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "chips": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "gehoben": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "description": "Fields with a lifted figure"
+    },
+    "spricht": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "pause": {
+      "type": "boolean"
+    },
+    "alle_ruhen": {
+      "type": "boolean"
+    },
+    "leiter": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "slot": {
+          "type": "integer"
+        },
+        "art": {
+          "type": "string"
+        },
+        "weg": {
+          "type": "boolean"
+        }
+      }
+    },
+    "beschaeftigt": {
+      "type": "boolean",
+      "description": "The server is thinking"
+    }
+  },
+  "required": [
+    "type",
+    "phase"
+  ]
+}
