@@ -28,7 +28,7 @@ jobs:
           [ "$version" = "$python" ] && [ "$version" = "$npm" ] || { echo "::error::versions differ"; exit 1; }
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "protocol=$(sed -n 's/^VERSION = \([0-9]*\)$/\1/p' protocol/arvling_protocol/__init__.py)" >> "$GITHUB_OUTPUT"
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2 # no major-version tags since v8
       - run: uv run --locked pytest -q
       - uses: actions/setup-node@v7
         with:
