@@ -2,7 +2,7 @@
 
 > **🚧 Under construction.** We are moving the build files out of a private repository right now. Expect missing parts, broken links and changes without notice. Nothing here is ready to build yet.
 
-Arvling is a tabletop role-playing game for families with an AI game master, the *skald*. You place your figures, the *Arvlinge*, on the fields of a 3D-printed castle ruin. The board recognises them by the NFC chip in their base and the skald tells the story from inside the ruin. No screen at the table: just you, your figures and a die.
+Arvling is a tabletop role-playing game for families with an AI game master, the *skald*. You place your figures, the *Arvlinge*, on the fields of a 3D-printed rune circle. The board recognises them by the NFC chip in their base and the skald tells the story from inside the ruin. No screen at the table: just you, your figures and a die.
 
 This repository has everything you need to build the board yourself, and the software that runs on it:
 
@@ -12,7 +12,7 @@ This repository has everything you need to build the board yourself, and the sof
 | [`src/arvling_box/`](src/arvling_box/) | Board software: start-up announcements, pairing, Wi-Fi setup over a hotspot; later the game client | moved |
 | [`announcements/`](announcements/) | What the board says by itself, as text and recordings (German, English) | moved |
 | [`figures/`](figures/) | Printable figures and the script that adds base and sticker recess | moved |
-| `castle-ruin/` | The castle ruin: generator script, STL files for printing, wiring | planned, licence of the source model to be clarified |
+| `rune-circle/` | The rune circle: generator script, STL files for printing, wiring | planned; for now a [3D view](docs/board.md) |
 | `protocol/` | The protocol between board and game server: JSON Schema, examples, Python and npm packages ([description](docs/protocol.md)) | version 1 |
 | [`docs/`](docs/) | Build guide, published as a website: [joe-akeem.github.io/arvling-board](https://joe-akeem.github.io/arvling-board/) | Raspberry Pi and readers so far |
 

@@ -54,6 +54,7 @@ nav:
       - 7. Connect the multiplexer: build/07-connect-multiplexer.md
       - 8. Reader behind the multiplexer: build/08-reader-behind-multiplexer.md
       - 9. Power chain: build/09-power-chain.md
+  - The board: board.md
   - Figures: figures.md
   - Protocol: protocol.md
   - Glossary: glossary.md

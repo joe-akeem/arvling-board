@@ -1,6 +1,6 @@
 # Figures: print, paint, play
 
-Do you have a 3D printer? Then print your Arvlinge yourselves, paint them however you like and play with them on the castle ruin or with a phone.
+Do you have a 3D printer? Then print your Arvlinge yourselves, paint them however you like and play with them on the rune circle or with a phone.
 
 ## Print
 
@@ -12,7 +12,7 @@ Do you have a 3D printer? Then print your Arvlinge yourselves, paint them howeve
 | | |
 | --- | --- |
 | Size | 45 to 74 mm tall, depending on the Arvling |
-| Base | Ø 37 mm, fits the fields of the castle ruin |
+| Base | Ø 37 mm, fits the fields of the rune circle |
 | NFC sticker | NTAG215 or NTAG213, round, Ø 23 mm, one per figure |
 
 ## Paint

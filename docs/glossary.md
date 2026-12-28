@@ -6,8 +6,8 @@ Fixed English terms for this repository. The game itself is German first; the Ge
 | --- | --- | --- |
 | **Arvling** (plural **Arvlinge**) | Arvling, Arvlinge | any figure of the game, printed, bought or only online |
 | **skald** | Skalde, Skaldin | the AI game master. On the board it is a figure of its own (Adventure, Romance) on one of the fields; without a skald no adventure starts. In code also `spielleiter` |
-| **game board** | Spielbrett | the castle ruin with its fields and the readers underneath. Never just «board» in user-facing text if it could be confused with a circuit board |
-| **castle ruin** | Burgruine | the 3D-printed terrain that houses the electronics |
+| **game board** | Spielbrett | the rune circle with its fields and the readers underneath. Never just «board» in user-facing text if it could be confused with a circuit board |
+| **rune circle** | Runenkreis | the 3D-printed board: a campfire with five fields around it and rune stones along the edge; the electronics sit inside |
 | **board** (in code and services) | Box | the device: Raspberry Pi with readers, amplifier, speaker, microphone. Services and hostname say `arvling-box` |
 | **field** | Feld | a place for a figure, with a reader underneath; 5 fields, field 1 is meant for the skald (but every field accepts every figure). In the protocol `slot` |
 | **reader** | Leser | PN532 NFC reader under a field |
@@ -20,4 +20,4 @@ Fixed English terms for this repository. The game itself is German first; the Ge
 | **device token** | Gerätetoken | the key a paired board uses to log in to the game server |
 | **game server** | Spielserver | runs the AI; not part of this repository |
 | **announcement** | Ansage | a fixed sentence the board says by itself, e.g. at start-up (`announcements/`) |
-| **setup page** | Einrichtungsseite | the page on the board's hotspot `Arvling-Burgruine` for Wi-Fi, country, box ID and the `pi` password |
+| **setup page** | Einrichtungsseite | the page on the board's hotspot `Arvling-Runenkreis` for Wi-Fi, country, box ID and the `pi` password |

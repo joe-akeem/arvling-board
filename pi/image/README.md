@@ -41,10 +41,10 @@ Since August 2025, a fixed password shared by all devices is no longer allowed f
 `src/arvling_box/einrichtung.py`, service `arvling-einrichtung` (root, for `nmcli`, port 80 and `chpasswd`):
 
 1. Connected (Wi-Fi or cable): do nothing.
-2. Not connected: with a saved Wi-Fi wait 45 s, otherwise start right away. Scan the Wi-Fi networks in range (a Pi 3 can't scan while it runs the hotspot), then open the open hotspot `Arvling-Burgruine` (NetworkManager «shared», `10.42.0.1`). The hotspot's DNS points every address to the board (`stage-arvling/00-arvling/files/captive-portal.conf`) and every page redirects to the setup page, so phones open it by themselves.
+2. Not connected: with a saved Wi-Fi wait 45 s, otherwise start right away. Scan the Wi-Fi networks in range (a Pi 3 can't scan while it runs the hotspot), then open the open hotspot `Arvling-Runenkreis` (NetworkManager «shared», `10.42.0.1`). The hotspot's DNS points every address to the board (`stage-arvling/00-arvling/files/captive-portal.conf`) and every page redirects to the setup page, so phones open it by themselves.
 3. On the page: Wi-Fi (from the list or hidden), password, country; as long as they are not set, also box ID and code, and the password for `pi`. After «Verbinden» the hotspot goes off and the board connects. If that fails, the hotspot comes back right away and the page shows the error.
 4. If nobody visits the hotspot for 5 minutes and there is a saved Wi-Fi, the board tries it again (the router may come up later than the board after a power cut). Saved Wi-Fi networks are never given up (`autoconnect-retries 0`).
 
-While the hotspot runs, `/run/arvling-einrichtung` exists. The board service uses it to say «Connect a phone to the Wi-Fi network Arvling Burgruine …» instead of «no Wi-Fi». The page is only served on the hotspot's address, not in the home network.
+While the hotspot runs, `/run/arvling-einrichtung` exists. The board service uses it to say «Connect a phone to the Wi-Fi network Arvling Runenkreis …» instead of «no Wi-Fi». The page is only served on the hotspot's address, not in the home network.
 
 Open issue: the hotspot is open, so during the minutes of setup somebody in range could set the board's Wi-Fi. The SSH password and the box ID can only be set this way while they are empty. Before a small series, consider a hotspot password that the board announces or that is printed underneath.

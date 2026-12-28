@@ -148,7 +148,7 @@ rose lying on top of it.
 
 - **Base:** If the figure already has its own round base of at least Ø 28 mm, like the dwarf, it is kept, but scaled horizontally to Ø 37 mm like all other bases (Borin: Ø 37.2 → 37.0 mm); if it deviates by more than 5 %, the script warns. Otherwise the figure gets a base modelled on the dwarf's: Ø 37 mm, 4.5 mm high, slightly tapered, rounded top edge. On top there's cobblestone like on the dwarf's, inside a smooth rim: stones of about 6 mm with rounded corners and sloped top edges, 0.3–0.7 mm high, joints 0.7 mm wide (`PFLASTER`, `STEIN`, `FUGE`). Every figure gets its own pattern, the same on every run. The feet stand 0.9 mm deep in it. If the feet reach into the rounded edge (flat up to Ø 33.4 mm), the script gives a hint; they are still inside the base there (Urs). If they stick out beyond the base (Ø 35.8 mm), it warns; then make the figure smaller (`HOEHE_EIGEN`).
 - **NFC sticker:** every base gets a recess of Ø 24 mm and 0.4 mm depth underneath. The sticker (Ø 23 mm) is glued in there, so the figure stands flat.
-- The fields of the castle ruin are Ø 40 mm, so a base up to Ø 38 mm fits.
+- The fields of the rune circle are Ø 40 mm, so a base up to Ø 38 mm fits.
 
 ## Size
 

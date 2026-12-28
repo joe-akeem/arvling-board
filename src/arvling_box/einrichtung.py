@@ -37,7 +37,7 @@ from urllib.parse import parse_qs
 
 log = logging.getLogger(__name__)
 
-HOTSPOT_SSID = "Arvling-Burgruine"  # so steht es auch in der Ansage «einrichten» (ansagen.py)
+HOTSPOT_SSID = "Arvling-Runenkreis"  # so steht es auch in der Ansage «einrichten» (ansagen.py)
 HOTSPOT_PROFIL = "arvling-einrichtung"
 ADRESSE = "10.42.0.1"  # Standard von NetworkManager für «shared»
 SCHNITTSTELLE = "wlan0"
@@ -256,8 +256,8 @@ class Box:
 
 TEXTE = {
     "de": {
-        "titel": "Burgruine einrichten",
-        "einleitung": "Wählt das WLAN, mit dem sich die Burgruine verbinden soll. Sie kennt nur 2.4 GHz: Zeigt "
+        "titel": "Runenkreis einrichten",
+        "einleitung": "Wählt das WLAN, mit dem sich der Runenkreis verbinden soll. Er kennt nur 2.4 GHz: Zeigt "
         "euer Router zwei Netze, nehmt das ohne «5G».",
         "wlan": "WLAN",
         "anderes": "Anderes WLAN (versteckt) …",
@@ -265,7 +265,7 @@ TEXTE = {
         "passwort": "Passwort des WLANs",
         "land": "Land",
         "box": "Box-ID und Code",
-        "box_hilfe": "Stehen auf der Unterseite der Burgruine. Selbst gebaut? Dann leer lassen.",
+        "box_hilfe": "Stehen auf der Unterseite des Runenkreises. Selbst gebaut? Dann leer lassen.",
         "box_id": "Box-ID",
         "code": "Code",
         "bastler": "Für Bastler: Anmelden mit SSH",
@@ -278,15 +278,15 @@ TEXTE = {
         "fehler_ssh": "Das Passwort für pi braucht mindestens 8 Zeichen.",
         "fehler_box": "Box-ID und Code gehören zusammen: bitte beide eintragen oder beide leer lassen.",
         "fehler_verbinden": "Mit «{ssid}» hat es nicht geklappt. Stimmt das Passwort? Ist das WLAN in Reichweite?",
-        "verbinde_titel": "Die Burgruine verbindet sich",
-        "verbinde": "Die Burgruine verbindet sich jetzt mit «{ssid}». Das WLAN «{hotspot}» verschwindet dabei, "
-        "euer Handy wechselt von selbst zurück. Klappt es, hört ihr nach einer Weile «Die Burgruine ist erwacht». "
+        "verbinde_titel": "Der Runenkreis verbindet sich",
+        "verbinde": "Der Runenkreis verbindet sich jetzt mit «{ssid}». Das WLAN «{hotspot}» verschwindet dabei, "
+        "euer Handy wechselt von selbst zurück. Klappt es, hört ihr nach einer Weile «Der Runenkreis ist erwacht». "
         "Sonst ist «{hotspot}» in etwa einer Minute wieder da; verbindet euch dann noch einmal, hier steht, was "
         "fehlte.",
     },
     "en": {
-        "titel": "Set up the castle ruin",
-        "einleitung": "Choose the Wi-Fi network the castle ruin should join. It only knows 2.4 GHz: if your "
+        "titel": "Set up the rune circle",
+        "einleitung": "Choose the Wi-Fi network the rune circle should join. It only knows 2.4 GHz: if your "
         "router shows two networks, take the one without «5G».",
         "wlan": "Wi-Fi network",
         "anderes": "Other network (hidden) …",
@@ -294,7 +294,7 @@ TEXTE = {
         "passwort": "Wi-Fi password",
         "land": "Country",
         "box": "Box ID and code",
-        "box_hilfe": "Printed underneath the castle ruin. Built it yourself? Leave them empty.",
+        "box_hilfe": "Printed underneath the rune circle. Built it yourself? Leave them empty.",
         "box_id": "Box ID",
         "code": "Code",
         "bastler": "For makers: log in with SSH",
@@ -307,9 +307,9 @@ TEXTE = {
         "fehler_ssh": "The password for pi needs at least 8 characters.",
         "fehler_box": "Box ID and code belong together: please enter both or leave both empty.",
         "fehler_verbinden": "Joining «{ssid}» didn't work. Is the password right? Is the network in range?",
-        "verbinde_titel": "The castle ruin is connecting",
-        "verbinde": "The castle ruin is now joining «{ssid}». The network «{hotspot}» disappears, your phone "
-        "switches back by itself. If it works, you'll hear «The castle ruin is awake» after a while. Otherwise "
+        "verbinde_titel": "The rune circle is connecting",
+        "verbinde": "The rune circle is now joining «{ssid}». The network «{hotspot}» disappears, your phone "
+        "switches back by itself. If it works, you'll hear «The rune circle is awake» after a while. Otherwise "
         "«{hotspot}» is back in about a minute; join it again and this page tells you what was missing.",
     },
 }

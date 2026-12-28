@@ -1,6 +1,6 @@
 # Protocol
 
-How a board talks to the game server. The castle ruin and the online board in the browser speak the same protocol. If you build your own board, or your own server, this is the contract.
+How a board talks to the game server. The rune circle and the online board in the browser speak the same protocol. If you build your own board, or your own server, this is the contract.
 
 The machine-readable version is in [`protocol/`](https://github.com/joe-akeem/arvling-board/tree/main/protocol): one JSON Schema per message, example messages, a small Python package and TypeScript types. When this page and the schemas disagree, the schemas win.
 
@@ -61,7 +61,7 @@ Rules for both sides:
 
 - **Ignore what you do not know.** Unknown fields and unknown event types are not errors. The server may add both without a new protocol version.
 - Fields marked as required in the schemas are always there.
-- Fields are numbered from 1 (`slot`). On the castle ruin field 1 is the skald's, fields 2 to 5 are for the Arvlinge.
+- Fields are numbered from 1 (`slot`). On the rune circle field 1 is the skald's, fields 2 to 5 are for the Arvlinge.
 
 ## Board to server
 

@@ -1,5 +1,5 @@
 # WLAN einrichten ohne SSH (src/arvling_box/einrichtung.py): ohne WLAN spannt die Box den Hotspot
-# «Arvling-Burgruine» mit einer Einrichtungsseite auf. Läuft als root (nmcli, Port 80, Passwort von pi).
+# «Arvling-Runenkreis» mit einer Einrichtungsseite auf. Läuft als root (nmcli, Port 80, Passwort von pi).
 [Unit]
 Description=Arvling Box: WLAN einrichten
 After=NetworkManager.service

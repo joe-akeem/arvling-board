@@ -1,11 +1,11 @@
 # Build the Arvling game board
 
 !!! warning "Under construction"
-    We are writing this guide while we build the board ourselves. Each step appears here once we have done it. So far: the Raspberry Pi and all five NFC readers. Speaker, microphone, volume knob and the castle ruin itself come next.
+    We are writing this guide while we build the board ourselves. Each step appears here once we have done it. So far: the Raspberry Pi and all five NFC readers. Speaker, microphone, volume knob and the rune circle itself come next.
 
-Arvling is a tabletop role-playing game for families with an AI game master, the *skald*. You place your figures, the *Arvlinge*, on the fields of a 3D-printed castle ruin. A reader under every field recognises them by the NFC sticker in their base, and the skald tells the story from inside the ruin. No screen at the table: just you, your figures and the dice.
+Arvling is a tabletop role-playing game for families with an AI game master, the *skald*. You place your figures, the *Arvlinge*, on the fields of a 3D-printed rune circle. A reader under every field recognises them by the NFC sticker in their base, and the skald tells the story from inside the ruin. No screen at the table: just you, your figures and the dice.
 
-This guide takes you from a bare Raspberry Pi to the finished castle ruin: what to buy, print, solder and plug together until the skald speaks.
+This guide takes you from a bare Raspberry Pi to the finished rune circle: what to buy, print, solder and plug together until the skald speaks.
 
 ## What you need
 
@@ -26,6 +26,8 @@ This guide takes you from a bare Raspberry Pi to the finished castle ruin: what 
 7. [Connect the multiplexer](build/07-connect-multiplexer.md)
 8. [Test a reader behind the multiplexer](build/08-reader-behind-multiplexer.md)
 9. [More readers: power through the chain](build/09-power-chain.md)
+
+The board itself: [a rune circle](board.md), with a 3D view of the electronics inside.
 
 Figures: [print, paint and play your own Arvlinge](figures.md).
 

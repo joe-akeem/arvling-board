@@ -39,7 +39,7 @@ The Pi's 5 V pins aren't enough for five readers. So every reader passes the pow
     Channel 0: removed 04:B7:F7:18:09:22:89
     ```
 
-The remaining readers the same way: power from the previous reader's 8-pin header, data to the next channel, and in the test list all channels up to that one. Every reader belongs to a field of the castle ruin; field 1 is the skald's:
+The remaining readers the same way: power from the previous reader's 8-pin header, data to the next channel, and in the test list all channels up to that one. Every reader belongs to a field of the rune circle; field 1 is the skald's:
 
 | Field | Multiplexer | Test |
 | --- | --- | --- |
@@ -54,4 +54,4 @@ The remaining readers the same way: power from the previous reader's 8-pin heade
 
 ## What's next
 
-Next come speaker, microphone and volume knob, and finally the castle ruin that holds the readers under the fields. Each step appears here once we've done it.
+Next come speaker, microphone and volume knob, and finally the rune circle that holds the readers under the fields. Each step appears here once we've done it.

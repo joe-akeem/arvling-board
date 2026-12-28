@@ -1,6 +1,6 @@
 # Raspberry Pi
 
-The brain of the board is a Raspberry Pi 3 Model B (later possibly a Pi Zero 2 W). This folder has the SD card image, the services that run on it and a test for the NFC readers. Test every part on its own at the Pi before you build it into the castle ruin. Pins and wiring in the finished board: castle ruin, «Wiring» (moving to this repository soon).
+The brain of the board is a Raspberry Pi 3 Model B (later possibly a Pi Zero 2 W). This folder has the SD card image, the services that run on it and a test for the NFC readers. Test every part on its own at the Pi before you build it into the rune circle. Pins and wiring in the finished board: rune circle, «Wiring» (moving to this repository soon).
 
 | File | Contents |
 | --- | --- |
@@ -13,7 +13,7 @@ The brain of the board is a Raspberry Pi 3 Model B (later possibly a Pi Zero 2 W
 ## Set up the Pi
 
 1. Write the image `arvling-box-<date>.img.xz` to the microSD card with the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) («Use custom»), without custom settings.
-2. Switch on. Without a known Wi-Fi, the Pi opens the open hotspot `Arvling-Burgruine` after about a minute. Connect a phone to it; the setup page opens by itself (otherwise go to `http://10.42.0.1`). Enter Wi-Fi, password and country. Under «Für Bastler» set a password for the user `pi` (only possible once; afterwards change it with `passwd`).
+2. Switch on. Without a known Wi-Fi, the Pi opens the open hotspot `Arvling-Runenkreis` after about a minute. Connect a phone to it; the setup page opens by itself (otherwise go to `http://10.42.0.1`). Enter Wi-Fi, password and country. Under «Für Bastler» set a password for the user `pi` (only possible once; afterwards change it with `passwd`).
 3. After about a minute: `ssh pi@arvling-box.local`.
 
 The image has I2C switched on, `i2c-tools`, the reader libraries, the board service and the reader test. SSH is on, but there is no default password.
@@ -61,7 +61,7 @@ The test reads the readers in turn, each waits 0.2 s for a chip (`--wait`). With
 
 ## Board service
 
-The service `arvling-box` (set up in the image) starts at power-on (`python -m arvling_box`). So far it does the **start-up announcement** (`src/arvling_box/start.py`): it checks the readers, then network, game server and pairing, and then says, after a chime, «Die Burgruine ist erwacht. Stellt eure Arvlinge auf!» («The castle ruin is awake. Put your Arvlings on the board!»). If something is missing, it says what:
+The service `arvling-box` (set up in the image) starts at power-on (`python -m arvling_box`). So far it does the **start-up announcement** (`src/arvling_box/start.py`): it checks the readers, then network, game server and pairing, and then says, after a chime, «Der Runenkreis ist erwacht. Stellt eure Arvlinge auf!» («The rune circle is awake. Put your Arvlings on the board!»). If something is missing, it says what:
 
 - no Wi-Fi (only 60 s after start, Wi-Fi sometimes takes that long; if the setup hotspot is already running, right away and with its name)
 - arvling.com can't be reached

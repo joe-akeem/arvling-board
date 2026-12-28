@@ -11,7 +11,7 @@
     "slot": {
       "type": "integer",
       "minimum": 1,
-      "description": "Field on the board, counted from 1. On the castle ruin field 1 is the skald's."
+      "description": "Field on the board, counted from 1. On the rune circle field 1 is the skald's."
     },
     "tag_uid": {
       "type": "string",

@@ -41,7 +41,7 @@ HOEHE_EIGEN: dict[str, float | None] = {
     "spielleiter_abenteuer": 60.0,
     "spielleiter_romanze": 60.0,
 }
-SOCKEL_D = 37.0        # unten, passt auf die Felder der Ruine (Ø 40)
+SOCKEL_D = 37.0        # unten, passt auf die Felder des Runenkreises (Ø 40)
 SOCKEL_D_OBEN = 35.8    # Ende der Verjüngung, darüber die Rundung
 SOCKEL_H = 4.5
 SOCKEL_RUNDUNG = 1.2    # Radius der oberen Kante

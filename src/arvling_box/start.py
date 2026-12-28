@@ -3,7 +3,7 @@
 Der Pi braucht etwa eine Minute bis er läuft, ohne Bildschirm sieht man das nicht. Sobald der Dienst läuft, prüft
 er die Leser (einmal), dann Netz, Spielserver und Kopplung (bis es geht):
 
-- alles da: Klang und «Die Burgruine ist erwacht …»
+- alles da: Klang und «Der Runenkreis ist erwacht …»
 - nicht gekoppelt: Klang und der Hinweis aufs Koppeln; die Sitzung läuft trotzdem (der Spielserver sagt es bei jeder
   Figur wieder, und nach dem Koppeln im Portal spielt die Box sofort)
 - Hotspot zum Einrichten an (`einrichtung.py`, ohne bekanntes WLAN): sagt, mit welchem WLAN sich das Handy

@@ -1,6 +1,6 @@
 # Protocol
 
-The contract between an Arvling game board (the castle ruin, or the online board in the browser) and the game server. It is described for people in the build guide under [Protocol](../docs/protocol.md). This folder has the machine-readable version:
+The contract between an Arvling game board (the rune circle, or the online board in the browser) and the game server. It is described for people in the build guide under [Protocol](../docs/protocol.md). This folder has the machine-readable version:
 
 - `schemas/session-request.json`, `schemas/session-response.json`: body and answer of `POST /sessions`
 - `schemas/box-to-server/<type>.json`, `schemas/server-to-box/<type>.json`: one JSON Schema (draft 2020-12) per event on the WebSocket, named after its `type`

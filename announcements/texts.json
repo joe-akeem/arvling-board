@@ -1,31 +1,31 @@
 {
   "bereit": {
-    "de": "Die Burgruine ist erwacht. Stellt eure Arvlinge auf!",
-    "en": "The castle ruin is awake. Put your Arvlings on the board!"
+    "de": "Der Runenkreis ist erwacht. Stellt eure Arvlinge auf!",
+    "en": "The rune circle is awake. Put your Arvlings on the board!"
   },
   "nicht_gekoppelt": {
-    "de": "Die Burgruine ist erwacht, gehört aber noch zu keinem Konto. Koppelt sie auf arvling.com, mit der Box-ID und dem Code von der Unterseite.",
-    "en": "The castle ruin is awake, but it isn't linked to an account yet. Link it on arvling.com with the box ID and the code from underneath."
+    "de": "Der Runenkreis ist erwacht, gehört aber noch zu keinem Konto. Koppelt ihn auf arvling.com, mit der Box-ID und dem Code von der Unterseite.",
+    "en": "The rune circle is awake, but it isn't linked to an account yet. Link it on arvling.com with the box ID and the code from underneath."
   },
   "kein_netz": {
     "de": "Ich finde kein WLAN. Sobald es wieder da ist, mache ich von selbst weiter.",
     "en": "I can't find any Wi-Fi. As soon as it is back, I'll carry on by myself."
   },
   "einrichten": {
-    "de": "Ich finde kein WLAN. Verbindet ein Handy mit dem WLAN Arvling Burgruine, dann zeigt es euch, wie es weitergeht.",
-    "en": "I can't find any Wi-Fi. Connect a phone to the Wi-Fi network Arvling Burgruine, and it will show you what to do next."
+    "de": "Ich finde kein WLAN. Verbindet ein Handy mit dem WLAN Arvling Runenkreis, dann zeigt es euch, wie es weitergeht.",
+    "en": "I can't find any Wi-Fi. Connect a phone to the Wi-Fi network Arvling Runenkreis, and it will show you what to do next."
   },
   "server_weg": {
     "de": "Ich erreiche arvling.com gerade nicht. Ich versuche es weiter.",
     "en": "I can't reach arvling.com right now. I'll keep trying."
   },
   "software_alt": {
-    "de": "Die Software der Burgruine ist zu alt für arvling.com. Bitte spielt das neue Image auf, wie es in der Bauanleitung steht.",
-    "en": "The castle ruin's software is too old for arvling.com. Please install the new image as the build guide describes."
+    "de": "Die Software des Runenkreises ist zu alt für arvling.com. Bitte spielt das neue Image auf, wie es in der Bauanleitung steht.",
+    "en": "The rune circle's software is too old for arvling.com. Please install the new image as the build guide describes."
   },
   "leser_keine": {
-    "de": "Ich finde keinen einzigen Leser. Bitte prüft die Kabel im Inneren der Burgruine.",
-    "en": "I can't find a single reader. Please check the cables inside the castle ruin."
+    "de": "Ich finde keinen einzigen Leser. Bitte prüft die Kabel im Inneren des Runenkreises.",
+    "en": "I can't find a single reader. Please check the cables inside the rune circle."
   },
   "leser_fehlt_1": {
     "de": "Der Leser unter dem Feld des Skalden antwortet nicht. Ohne ihn kann kein Abenteuer beginnen.",
@@ -48,7 +48,7 @@
     "en": "The reader under field 5 doesn't answer."
   },
   "aus": {
-    "de": "Die Burgruine schläft jetzt ein. Bis bald!",
-    "en": "The castle ruin is going to sleep now. See you soon!"
+    "de": "Der Runenkreis schläft jetzt ein. Bis bald!",
+    "en": "The rune circle is going to sleep now. See you soon!"
   }
 }

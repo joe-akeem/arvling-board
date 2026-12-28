@@ -2,7 +2,7 @@
 
 1. Solder the 4-pin header from the pack to the four holes labelled **GND, VCC, SDA, SCL**. Insert it from the side with the big black chip and solder on the back; the pins point outwards, away from the reader. On the back the same holes are labelled GND, VCC, TXD and RXD: TXD is SDA, RXD is SCL.
 
-2. From the 8-pin header you only need the two pins **VCC and GND**. Through them every reader will later pass the power on to the next one. Break two pins off the header, insert them from the chip side as well and solder them on the back. The pins point inwards over the board, so the reader fits into the castle ruin later. The last reader of the chain wouldn't need them. Solder them onto every reader anyway, then any reader can replace any other.
+2. From the 8-pin header you only need the two pins **VCC and GND**. Through them every reader will later pass the power on to the next one. Break two pins off the header, insert them from the chip side as well and solder them on the back. The pins point inwards over the board, so the reader fits into the rune circle later. The last reader of the chain wouldn't need them. Solder them onto every reader anyway, then any reader can replace any other.
 
     <figure markdown>
       ![Red PN532 V3 reader from the chip side: on the left the 4-pin header with GND, VCC, SDA and SCL, pins pointing sideways. At the top only VCC and GND of the 8-pin row are fitted, the two pins bent inwards over the board. Bottom left the switch](../images/build/reader-headers.webp){ width="480" }

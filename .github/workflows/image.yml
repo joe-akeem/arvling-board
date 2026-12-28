@@ -68,7 +68,7 @@ jobs:
           SD card image of the Arvling board, version ${{ steps.version.outputs.version }}, built by GitHub Actions from ${GITHUB_SHA::7}.
 
           - Raspberry Pi OS Lite (64-bit), hostname \`arvling-box\`, I2C on
-          - board service with start-up announcements and Wi-Fi setup over the hotspot \`Arvling-Burgruine\`
+          - board service with start-up announcements and Wi-Fi setup over the hotspot \`Arvling-Runenkreis\`
           - \`reader-test\` for the NFC readers
           - SSH on, user \`pi\` without a password until you set one on the setup page
 
