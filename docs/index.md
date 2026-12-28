@@ -1,9 +1,13 @@
 # Build the Arvling game board
 
+<iframe src="board/rune-circle.html" title="3D view of the rune circle with its electronics" style="width:100%;height:480px;border:0;border-radius:8px"></iframe>
+
+*This is what you build: the rune circle, 300 mm across. Drag to rotate, scroll or pinch to zoom; «Rune circle see-through» shows the electronics inside. More about it on [the board](board.md) page.*
+
 !!! warning "Under construction"
     We are writing this guide while we build the board ourselves. Each step appears here once we have done it. So far: the Raspberry Pi and all five NFC readers. Speaker, microphone, volume knob and the rune circle itself come next.
 
-Arvling is a tabletop role-playing game for families with an AI game master, the *skald*. You place your figures, the *Arvlinge*, on the fields of a 3D-printed rune circle. A reader under every field recognises them by the NFC sticker in their base, and the skald tells the story from inside the ruin. No screen at the table: just you, your figures and the dice.
+Arvling is a tabletop role-playing game for families with an AI game master, the *skald*. You place your figures, the *Arvlinge*, on the fields of a 3D-printed rune circle. A reader under every field recognises them by the NFC sticker in their base, and the skald tells the story from the fire in the middle. No screen at the table: just you, your figures and the dice.
 
 This guide takes you from a bare Raspberry Pi to the finished rune circle: what to buy, print, solder and plug together until the skald speaks.
 
