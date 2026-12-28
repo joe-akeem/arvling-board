@@ -8,7 +8,7 @@ This repository has everything you need to build the board yourself, and the sof
 
 | Folder | Contents | Status |
 | --- | --- | --- |
-| [`pi/`](pi/) | Raspberry Pi: SD card image (built with pi-gen), services, reader test | moved, no releases yet |
+| [`pi/`](pi/) | Raspberry Pi: SD card image (built with pi-gen), services, reader test | moved, [first image released](https://github.com/joe-akeem/arvling-board/releases) |
 | [`src/arvling_box/`](src/arvling_box/) | Board software: start-up announcements, pairing, Wi-Fi setup over a hotspot; later the game client | moved |
 | [`announcements/`](announcements/) | What the board says by itself, as text and recordings (German, English) | moved |
 | [`figures/`](figures/) | Printable figures and the script that adds base and sticker recess | moved |

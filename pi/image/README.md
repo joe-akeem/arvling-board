@@ -10,8 +10,8 @@ Needs Docker (privileged containers, loop devices). On arm64 (Apple silicon, arm
 
 ## Download
 
-Planned: every release of this repository gets the image and its SHA-256 checksum, built by GitHub Actions. The latest image will always be at
-`https://github.com/joe-akeem/arvling-board/releases/latest/download/arvling-box.img.xz`.
+Every [release](https://github.com/joe-akeem/arvling-board/releases) has the image and its SHA-256 checksum. The newest image is always at
+`https://github.com/joe-akeem/arvling-board/releases/latest/download/arvling-box.img.xz`, so the file name in a release stays the same; the date is in the tag (`v2026.12.28`) and on the board in `/opt/arvling/VERSION`. So far releases are built by hand; GitHub Actions will take over.
 
 ## What's in it
 

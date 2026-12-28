@@ -5,7 +5,7 @@ The Pi gets our image: Raspberry Pi OS Lite with everything the board needs. The
 1. Download the image [arvling-box.img.xz](https://github.com/joe-akeem/arvling-board/releases/latest/download/arvling-box.img.xz) (about 600 MB) and open the [Raspberry Pi Imager](https://www.raspberrypi.com/software/). Choose the device «Raspberry Pi 3», as operating system «Use custom» at the very bottom and the downloaded file, then the microSD card. If the Imager asks about custom settings, choose «No». To check that the file is intact, compare it with the SHA-256 [checksum](https://github.com/joe-akeem/arvling-board/releases/latest/download/arvling-box.img.xz.sha256).
 
     !!! note
-        The first release with the image is still to come. Until then you can build the image yourself, see [pi/image](https://github.com/joe-akeem/arvling-board/tree/main/pi/image).
+        The link always gets the newest image. All versions with their changes are on the [releases page](https://github.com/joe-akeem/arvling-board/releases). To build the image yourself, see [pi/image](https://github.com/joe-akeem/arvling-board/tree/main/pi/image).
 
 2. Put the card into the Pi and plug in the power. After about a minute the Pi opens its own Wi-Fi network: **Arvling-Burgruine**. Connect your phone to it, and the setup page opens by itself. Otherwise open `http://10.42.0.1` in the phone's browser.
 
