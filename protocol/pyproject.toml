@@ -1,6 +1,6 @@
 [project]
 name = "arvling-protocol"
-version = "1.0.0"  # major = protocol version (arvling_protocol.VERSION)
+version = "1.0.1"  # major = protocol version (arvling_protocol.VERSION); same as npm/package.json
 description = "Protocol between an Arvling game board and the game server: JSON Schemas, examples, validation"
 readme = "README.md"
 license = "Apache-2.0"

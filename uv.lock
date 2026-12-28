@@ -160,7 +160,7 @@ dev = [
 
 [[package]]
 name = "arvling-protocol"
-version = "1.0.0"
+version = "1.0.1"
 source = { editable = "protocol" }
 
 [package.optional-dependencies]

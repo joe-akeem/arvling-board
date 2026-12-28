@@ -2,7 +2,7 @@
 
 How a board talks to the game server. The castle ruin and the online board in the browser speak the same protocol. If you build your own board, or your own server, this is the contract.
 
-The machine-readable version is in [`protocol/`](https://github.com/joe-akeem/arvling-board/tree/main/protocol): one JSON Schema per message, example messages and a small Python package. When this page and the schemas disagree, the schemas win.
+The machine-readable version is in [`protocol/`](https://github.com/joe-akeem/arvling-board/tree/main/protocol): one JSON Schema per message, example messages, a small Python package and TypeScript types. When this page and the schemas disagree, the schemas win.
 
 **Protocol version: 1**
 
@@ -104,7 +104,7 @@ Field names and values are partly German (`gehoert`, `meldung`, `zweck`). They g
 ## Testing your own board or server
 
 ```sh
-pip install "arvling-protocol[validate] @ git+https://github.com/joe-akeem/arvling-board@protocol-v1.0.0#subdirectory=protocol"
+pip install "arvling-protocol[validate] @ git+https://github.com/joe-akeem/arvling-board@protocol-v1.0.1#subdirectory=protocol"
 ```
 
 ```python
@@ -115,4 +115,10 @@ for name, example in arvling_protocol.examples("server-to-box").items():
     ...  # feed every example to your board
 ```
 
-The game server runs the same examples in its tests, and checks every event it sends against the schemas.
+For TypeScript there are generated types and the same examples (see [`protocol/README.md`](https://github.com/joe-akeem/arvling-board/tree/main/protocol#use)):
+
+```sh
+npm install https://github.com/joe-akeem/arvling-board/releases/download/protocol-v1.0.1/arvling-protocol-1.0.1.tgz
+```
+
+The game server runs the same examples in its tests and checks every event it sends against the schemas. The online board feeds every example to its connection in its tests.

@@ -13,7 +13,7 @@ This repository has everything you need to build the board yourself, and the sof
 | [`announcements/`](announcements/) | What the board says by itself, as text and recordings (German, English) | moved |
 | [`figures/`](figures/) | Printable figures and the script that adds base and sticker recess | moved |
 | `castle-ruin/` | The castle ruin: generator script, STL files for printing, wiring | planned, licence of the source model to be clarified |
-| `protocol/` | The protocol between board and game server: JSON Schema, examples, Python package ([description](docs/protocol.md)) | version 1; TypeScript package planned |
+| `protocol/` | The protocol between board and game server: JSON Schema, examples, Python and npm packages ([description](docs/protocol.md)) | version 1 |
 | [`docs/`](docs/) | Build guide, published as a website: [joe-akeem.github.io/arvling-board](https://joe-akeem.github.io/arvling-board/) | Raspberry Pi and readers so far |
 
 Code and file names moved over from the original project are still partly German; they will be translated.

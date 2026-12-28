@@ -1,0 +1,29 @@
+{
+  "name": "@arvling/protocol",
+  "version": "1.0.1",
+  "description": "Protocol between an Arvling game board and the game server: TypeScript types, protocol version and examples",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joe-akeem/arvling-board.git",
+    "directory": "protocol/npm"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "node build.mjs"
+  },
+  "devDependencies": {
+    "json-schema-to-typescript": "^15.0.4",
+    "typescript": "^5.9.3"
+  }
+}
