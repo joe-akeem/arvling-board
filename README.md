@@ -8,13 +8,15 @@ This repository has everything you need to build the board yourself, and the sof
 
 | Folder | Contents | Status |
 | --- | --- | --- |
-| `castle-ruin/` | The castle ruin: generator scripts, STL files for printing, wiring | planned |
-| `pi/` | Raspberry Pi: SD card image (built with pi-gen), services, reader test | planned |
-| `src/` | Board software: start-up announcements, pairing, Wi-Fi setup, later the game client | planned |
-| `announcements/` | Spoken announcements of the board (German, English) | planned |
+| [`pi/`](pi/) | Raspberry Pi: SD card image (built with pi-gen), services, reader test | moved, no releases yet |
+| [`src/arvling_box/`](src/arvling_box/) | Board software: start-up announcements, pairing, Wi-Fi setup over a hotspot; later the game client | moved |
+| [`announcements/`](announcements/) | What the board says by itself, as text and recordings (German, English) | moved |
+| [`figures/`](figures/) | Printable figures and the script that adds base and sticker recess | moved |
+| `castle-ruin/` | The castle ruin: generator script, STL files for printing, wiring | planned, licence of the source model to be clarified |
 | `protocol/` | The protocol between board and game server: JSON Schema, examples, packages for Python and TypeScript | planned |
-| `docs/` | Build guide (published as a website) | planned |
-| `figures/` | Printable figures | later |
+| `docs/` | Build guide, published as a website; so far only the [glossary](docs/glossary.md) | planned |
+
+Code and file names moved over from the original project are still partly German; they will be translated.
 
 The game server that runs the AI is not part of this repository. The board connects to it over the internet.
 

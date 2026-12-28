@@ -1,0 +1,14 @@
+{
+  "bereit": "Die Burgruine ist erwacht. Stellt eure Arvlinge auf!",
+  "nicht_gekoppelt": "Die Burgruine ist erwacht, gehört aber noch zu keinem Konto. Koppelt sie auf arvling.com, mit der Box-ID und dem Code von der Unterseite.",
+  "kein_netz": "Ich finde kein WLAN. Sobald es wieder da ist, mache ich von selbst weiter.",
+  "server_weg": "Ich erreiche arvling.com gerade nicht. Ich versuche es weiter.",
+  "leser_keine": "Ich finde keinen einzigen Leser. Bitte prüft die Kabel im Inneren der Burgruine.",
+  "leser_fehlt_1": "Der Leser unter dem Feld des Skalden antwortet nicht. Ohne ihn kann kein Abenteuer beginnen.",
+  "leser_fehlt_2": "Der Leser unter Feld 2 antwortet nicht.",
+  "leser_fehlt_3": "Der Leser unter Feld 3 antwortet nicht.",
+  "leser_fehlt_4": "Der Leser unter Feld 4 antwortet nicht.",
+  "leser_fehlt_5": "Der Leser unter Feld 5 antwortet nicht.",
+  "aus": "Die Burgruine schläft jetzt ein. Bis bald!",
+  "einrichten": "Ich finde kein WLAN. Verbindet ein Handy mit dem WLAN Arvling Burgruine, dann zeigt es euch, wie es weitergeht."
+}

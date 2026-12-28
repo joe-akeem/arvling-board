@@ -1,0 +1,28 @@
+[project]
+name = "arvling-board"
+version = "0.1.0"
+description = "Software of the Arvling game board (Raspberry Pi): start-up announcements, pairing, Wi-Fi setup"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"  # Raspberry Pi OS trixie ships 3.13
+dependencies = []  # the board service uses the standard library only
+
+[project.optional-dependencies]
+readers = [  # NFC readers on the Pi (PN532 over an I2C multiplexer TCA9548A)
+    "adafruit-blinka",
+    "adafruit-circuitpython-pn532",
+    "adafruit-circuitpython-tca9548a",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.11.26,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "arvling_box"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

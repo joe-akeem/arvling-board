@@ -1,0 +1,14 @@
+{
+  "bereit": "The castle ruin is awake. Put your Arvlings on the board!",
+  "nicht_gekoppelt": "The castle ruin is awake, but it isn't linked to an account yet. Link it on arvling.com with the box ID and the code from underneath.",
+  "kein_netz": "I can't find any Wi-Fi. As soon as it is back, I'll carry on by myself.",
+  "server_weg": "I can't reach arvling.com right now. I'll keep trying.",
+  "leser_keine": "I can't find a single reader. Please check the cables inside the castle ruin.",
+  "leser_fehlt_1": "The reader under the skald's field doesn't answer. Without it no adventure can begin.",
+  "leser_fehlt_2": "The reader under field 2 doesn't answer.",
+  "leser_fehlt_3": "The reader under field 3 doesn't answer.",
+  "leser_fehlt_4": "The reader under field 4 doesn't answer.",
+  "leser_fehlt_5": "The reader under field 5 doesn't answer.",
+  "aus": "The castle ruin is going to sleep now. See you soon!",
+  "einrichten": "I can't find any Wi-Fi. Connect a phone to the Wi-Fi network Arvling Burgruine, and it will show you what to do next."
+}

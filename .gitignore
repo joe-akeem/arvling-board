@@ -18,3 +18,7 @@ site/
 .DS_Store
 .idea/
 *.iml
+
+# Generated from the source models (figures/figuren.py, figures/web_modelle.py)
+figures/druck/
+figures/web/

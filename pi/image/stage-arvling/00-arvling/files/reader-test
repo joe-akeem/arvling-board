@@ -1,0 +1,4 @@
+#!/bin/sh
+# Reader test from the build guide, run with the libraries of the board service.
+# The script itself is pi/reader_test.py in the arvling-board repository.
+exec /opt/arvling/venv/bin/python /opt/arvling/reader_test.py "$@"
