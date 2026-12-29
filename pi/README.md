@@ -84,4 +84,4 @@ sudo chown -R arvling: /opt/arvling && sudo systemctl restart arvling-box
 journalctl -u arvling-box -f
 ```
 
-Sound is played with `aplay` on the default device; for the amplifier (MAX98357A on I2S) that has to be the amplifier. The language of the announcements is set in `ARVLING_SPRACHE` (`de` or `en`), not on arvling.com: at start-up the server may not be reachable yet.
+Sound is played with `aplay` on the default device. From the first image after `v2026.12.28` on, that is the amplifier (MAX98357A on I2S, see [What's in it](image/README.md#whats-in-it)); the volume is the mixer control `Master` (`amixer sset Master 80%`). The language of the announcements is set in `ARVLING_SPRACHE` (`de` or `en`), not on arvling.com: at start-up the server may not be reachable yet.

@@ -25,6 +25,7 @@ The first release, `v2026.12.28`, was built by hand (its `VERSION` reads `2026-1
 ## What's in it
 
 - hostname `arvling-box`; country CH (Wi-Fi rules, time zone, keyboard); I2C on (`dtparam=i2c_arm=on`, `i2c-dev`)
+- sound through the amplifier MAX98357A on I2S (`dtoverlay=max98357a`); headphone jack and HDMI sound off (`dtparam=audio=off`, `vc4-kms-v3d,noaudio`), so the amplifier is the only sound card. `/etc/asound.conf` makes it the default device with volume in software (mixer control `Master`) and lets several sounds play at once (`dmix`)
 - packages `i2c-tools`, `alsa-utils` (`aplay`), `espeak-ng` (reads announcements whose recording is missing), `dnsmasq-base` (DHCP and DNS in the hotspot)
 - `/opt/arvling`: board service (`src/arvling_box/`), announcements (`announcements/`), `reader_test.py`, a venv with the reader libraries, `VERSION` (build date)
 - services `arvling-box` (start-up announcement, see [pi/README.md](../README.md#board-service)) and `arvling-einrichtung` (Wi-Fi setup, below)

@@ -17,6 +17,14 @@ grep -q '^dtparam=i2c_arm=on' "${ROOTFS_DIR}/boot/firmware/config.txt" \
 	|| echo 'dtparam=i2c_arm=on' >> "${ROOTFS_DIR}/boot/firmware/config.txt"
 grep -q '^i2c-dev' "${ROOTFS_DIR}/etc/modules" || echo 'i2c-dev' >> "${ROOTFS_DIR}/etc/modules"
 
+# Sound through the amplifier MAX98357A on I2S (GPIO 18, 19, 21). Headphone jack and HDMI sound off, so the
+# amplifier is the only sound card; asound.conf makes it the default with volume in software
+sed -i 's/^dtparam=audio=on/dtparam=audio=off/' "${ROOTFS_DIR}/boot/firmware/config.txt"
+sed -i 's/^dtoverlay=vc4-kms-v3d$/dtoverlay=vc4-kms-v3d,noaudio/' "${ROOTFS_DIR}/boot/firmware/config.txt"
+grep -q '^dtoverlay=max98357a' "${ROOTFS_DIR}/boot/firmware/config.txt" \
+	|| echo 'dtoverlay=max98357a' >> "${ROOTFS_DIR}/boot/firmware/config.txt"
+install -m 644 files/asound.conf "${ROOTFS_DIR}/etc/asound.conf"
+
 on_chroot << EOF
 id arvling >/dev/null 2>&1 || useradd --system --groups audio,i2c,gpio --home-dir /opt/arvling arvling
 python3 -m venv --system-site-packages /opt/arvling/venv
