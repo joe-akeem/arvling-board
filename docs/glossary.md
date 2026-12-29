@@ -5,7 +5,7 @@ Fixed English terms for this repository. The game itself is German first; the Ge
 | Term | German | Meaning |
 | --- | --- | --- |
 | **Arvling** (plural **Arvlinge**) | Arvling, Arvlinge | any figure of the game, printed, bought or only online |
-| **skald** | Skalde, Skaldin | the AI game master. On the board it is a figure of its own (Adventure, Romance) on one of the fields; without a skald no adventure starts. In code also `spielleiter` |
+| **skald** | Skalde, Skaldin | the AI game master. On the board it is a figure of its own (Adventure, Romance, Explicit) on one of the fields; without a skald no adventure starts. In code also `spielleiter` |
 | **game board** | Spielbrett | the rune circle with its fields and the readers underneath. Never just «board» in user-facing text if it could be confused with a circuit board |
 | **rune circle** | Runenkreis | the 3D-printed board: a campfire with five fields around it and rune stones along the edge; the electronics sit inside |
 | **board** (in code and services) | Box | the device: Raspberry Pi with readers, amplifier, speaker, microphone. Services and hostname say `arvling-box` |

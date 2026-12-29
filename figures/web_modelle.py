@@ -25,7 +25,8 @@ EIN = HIER / "druck"
 AUS = HIER / "web"
 
 WEB = ["funki", "mimi", "borin", "seraina", "urs", "nala", "lyra", "aurel",
-       "spielleiter_abenteuer", "spielleiter_romanze"]
+       "spielleiter_abenteuer", "spielleiter_romanze",
+       "spielleiter_explizit"]
 ANTEIL = 0.5            # so viele Dreiecke bleiben (etwa 50 000 von 105 000)
 GLTFPACK = "gltfpack@1.3.0"
 

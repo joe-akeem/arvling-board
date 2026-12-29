@@ -40,6 +40,7 @@ HOEHE_EIGEN: dict[str, float | None] = {
     # Spielleiter sitzen; 50 mm wirkte zu klein
     "spielleiter_abenteuer": 60.0,
     "spielleiter_romanze": 60.0,
+    "spielleiter_explizit": 60.0,
 }
 SOCKEL_D = 37.0        # unten, passt auf die Felder des Runenkreises (Ø 40)
 SOCKEL_D_OBEN = 35.8    # Ende der Verjüngung, darüber die Rundung

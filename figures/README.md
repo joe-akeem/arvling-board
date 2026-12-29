@@ -34,6 +34,7 @@ Two figures per age group and the skalds. They are the example characters of the
 | Veteranen | Aurel | dragonborn, paladin | golden scales, dragon head, plate armour with a sun, shield on the back, longsword with the point on the ground | 70 mm |
 | Skald | Adventure | – | seated: old storyteller king with white beard, crown, blue star robe, open book, narrow stone seat without armrests | 60 mm |
 | Skald | Romance | – | seated like Adventure: bard with roses in her hair, golden circlet, book with a heart-shaped clasp; for adult players | 60 mm |
+| Skald | Explicit | – | seated on a narrow stone seat with a high back: woman with long dark hair, crown of thorns, black eye mask, black gown and cloak, legs crossed, holding a book closed with a chain and padlock; for adult players | 60 mm |
 
 The file from Meshy is named after the figure, lower case and without umlauts (`funki.stl`), skalds by their kind (`spielleiter_romanze.stl`); the print file in `druck/` has the same name.
 
