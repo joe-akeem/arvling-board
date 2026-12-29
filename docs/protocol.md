@@ -46,7 +46,17 @@ Errors:
 | 426 | The server does not speak this protocol version | Says its software is too old (announcement `software_alt`) |
 | 401 | Invalid ticket (online board) | Gets a new ticket |
 
-One session per board: if the same board opens a new session, the server ends the old one (see `uebernommen`).
+One session per board: if the same board opens a new session, the server ends the old one (see `uebernommen`). Whatever the AI was still working on for the old session is cancelled.
+
+### Figures already on the board
+
+When the board starts (or opens a new session after it was switched off), figures may already be standing on it. The readers poll all the time, so a chip that is already there answers like one that was just placed. Report every figure and skald that is on the board with `figure_placed` once the WebSocket is open, the Arvlinge first and the skald last; a board must not drop these because they came before the session. Nobody has to lift a figure and put it back.
+
+## Switching off
+
+`DELETE /sessions/{id}` ends the session right away, like pulling the plug, but cleanly: the server cancels what the AI is computing (planning or a turn), drops the speech it had queued, sends nothing more and closes the WebSocket with 4410. An unfinished adventure brings no rewards. The answer is always `204`, also for a session that no longer exists.
+
+The online board calls it from its «Switch off» button. A rune circle should call it before it shuts down (long press on the knob). Switching on is opening a new session; then report the figures on the board as above.
 
 ## WebSocket
 
@@ -56,6 +66,7 @@ One session per board: if the same board opens a new session, the server ends th
 | --- | --- |
 | 4404 | Unknown session. Open a new one. |
 | 4409 | The same board opened another session (`uebernommen` comes first). Do not reconnect. |
+| 4410 | The session was switched off (`DELETE /sessions/{id}`). Do not reconnect; open a new session to switch on again. |
 
 Rules for both sides:
 
