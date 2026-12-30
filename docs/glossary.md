@@ -10,6 +10,7 @@ Fixed English terms for this repository. The game itself is German first; the Ge
 | **rune circle** | Runenkreis | the 3D-printed board: a campfire with five fields around it and rune stones along the edge; the electronics sit inside |
 | **board** (in code and services) | Box | the device: Raspberry Pi with readers, amplifier, speaker, microphone. Services and hostname say `arvling-box` |
 | **field** | Feld | a place for a figure, with a reader underneath; 5 fields, field 1 is meant for the skald (but every field accepts every figure). In the protocol `slot` |
+| **enemy marker** | Gegnermarke | one of 8 numbered tokens on the table beside the game board; in a fight the skald says which enemy goes on which marker. Cardboard drawings go into its slots, or it lies number up |
 | **reader** | Leser | PN532 NFC reader under a field |
 | **multiplexer** | Verteiler | I2C multiplexer TCA9548A; every reader has its own channel because all PN532 share one address |
 | **age group** | Altersstufe | Knöpfe (4–6), Abenteurer (7–10), Helden (11–15), Veteranen (16+); the German names are used as they are |

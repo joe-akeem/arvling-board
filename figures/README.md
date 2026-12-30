@@ -6,6 +6,7 @@ The Arvlinge and the skalds as printable miniatures. The source models were made
 |---|---|
 | `*.stl` | Figures as they come out of Meshy, ideally after Remesh (triangle, fix, 100K). Without Remesh it works too: the script repairs broken edges and reduces to about 100 000 triangles, but face and small details get worse than with Meshy's Remesh |
 | `figuren.py` | makes print-ready figures from them, into `druck/` |
+| `markers.py` | makes the 8 enemy markers and a slot test strip, into `druck/` (see [Enemy markers](../docs/figures.md#enemy-markers)) |
 | `web_modelle.py` | makes small GLB files (about 150 KB instead of 5 MB) from `druck/*.stl` for a 3D view in the browser, into `web/` (needs Node for `gltfpack`) |
 
 `druck/` and `web/` are not in git; generate them:
@@ -13,6 +14,8 @@ The Arvlinge and the skalds as printable miniatures. The source models were made
 ```
 uv run --no-project --with 'manifold3d<4' --with numpy --with trimesh --with scipy \
     --with shapely --with rtree --with networkx python figures/figuren.py
+uv run --no-project --with 'manifold3d<4' --with numpy --with trimesh --with shapely \
+    python figures/markers.py
 uv run --no-project --with numpy --with trimesh python figures/web_modelle.py
 ```
 

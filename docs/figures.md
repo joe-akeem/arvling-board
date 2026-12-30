@@ -34,3 +34,17 @@ Fresh from the printer every Arvling is grey. Paint makes it yours: hair as colo
 1. **Choose the Arvling.** Choose it on its character sheet on [arvling.com](https://arvling.com). It goes into your account and collects its experience there.
 2. **Stick on the sticker.** Glue the NFC sticker into the round recess under the base. That way the Arvling stands straight and the sticker stays where it is.
 3. **Put it down.** The first time on the game board or at the phone you're asked: «Which of your Arvlinge is this?» After that the game always recognises it.
+
+## Enemy markers
+
+In a fight it is easy to lose track of who you are fighting. Eight round markers lie on the table next to the game board. When a fight begins the skald says which enemy goes on which marker: «Three enemies. A goblin on marker 1. A goblin on marker 2. A wolf on marker 3.» When one falls, you hear «The goblin on marker 3 goes down» and take the marker away. There are no distances: the markers only show who is still there.
+
+1. **Print.** Print `marker_slot_test.stl` first, a small strip with five slots from thin to thick (one dot under the thinnest, five under the thickest), and try your paper and cardboard. If they are too loose or too tight, change `SLOTS` in `markers.py` and generate the files again (see [figures/](https://github.com/joe-akeem/arvling-board/tree/main/figures)). Then print `markers_plate.stl` (all eight at once) or single `marker_1.stl` … `marker_8.stl`. PLA, 0.2 mm layers, no supports, the side with the big number down on the build plate.
+2. **Draw.** Draw the enemies on thick paper or cardboard, about as wide as your hand, and cut them out with a strip at the bottom that goes into the slot. The slots run right through the marker, so the drawing may be wider than the marker.
+3. **Or not.** If you don't want to draw, turn the marker over: the big number faces up. The 6 has a bar below it, so it can't be mistaken for a 9.
+
+| | |
+| --- | --- |
+| Size | Ø 30 mm, 8 mm high (smaller than the Arvlinge, so enemies are easy to tell apart) |
+| Slots | three, crossing in the middle, 5 mm deep: 0.8 mm for thick paper or photo card, 1.4 mm for thin cardboard, 2.2 mm for grey board |
+| Numbers | big on the bottom, small twice on the side |
