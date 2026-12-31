@@ -21,7 +21,7 @@ A protocol change starts here: schema, examples, `VERSION` in `arvling_protocol/
 Python (the game server, the board software):
 
 ```sh
-pip install "arvling-protocol[validate] @ git+https://github.com/joe-akeem/arvling-board@protocol-v1.0.1#subdirectory=protocol"
+pip install "arvling-protocol[validate] @ git+https://github.com/joe-akeem/arvling-board@protocol-v1.1.0#subdirectory=protocol"
 ```
 
 ```python
@@ -36,7 +36,7 @@ Reading schemas and examples needs only the standard library; `validate` needs `
 TypeScript (the online board): the package is a file in the GitHub release of the tag, not on the npm registry.
 
 ```sh
-npm install https://github.com/joe-akeem/arvling-board/releases/download/protocol-v1.0.1/arvling-protocol-1.0.1.tgz
+npm install https://github.com/joe-akeem/arvling-board/releases/download/protocol-v1.1.0/arvling-protocol-1.1.0.tgz
 ```
 
 ```ts

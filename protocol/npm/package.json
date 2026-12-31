@@ -1,6 +1,6 @@
 {
   "name": "@arvling/protocol",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Protocol between an Arvling game board and the game server: TypeScript types, protocol version and examples",
   "license": "Apache-2.0",
   "repository": {

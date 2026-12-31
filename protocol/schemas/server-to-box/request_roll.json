@@ -38,8 +38,10 @@
         "angriff",
         "initiative",
         "schaden",
-        "heilung"
-      ]
+        "heilung",
+        "todeswurf"
+      ],
+      "description": "What the roll is for: check, attack, initiative, damage, healing, death saving throw (todeswurf, since 1.1.0)"
     },
     "worum": {
       "type": "string",

@@ -99,7 +99,7 @@ What a board without a screen has to handle is marked **●**. The rest is for b
 | `musik` **●** | `name` | Music while the skald plans the adventure; `null` fades it out. Quieter under speech. |
 | `uebernommen` **●** | | Another session took over (close code 4409 follows). |
 | `listen` | `slot`, `name`, `optionen`, `frei` | Waiting for an answer, from the figure on `slot` or from everybody (`slot` `null`). With `frei` anybody may answer. |
-| `request_roll` | `slot`, `name`, `color`, `nummer`, `anzahl`, `zweck`, `worum`, `wuerfel`, `min`, `max` | Somebody has to roll (the skald has already said who). `wuerfel` in German notation, e.g. `W20` or `2W6+3`. |
+| `request_roll` | `slot`, `name`, `color`, `nummer`, `anzahl`, `zweck`, `worum`, `wuerfel`, `min`, `max` | Somebody has to roll (the skald has already said who). `wuerfel` in German notation, e.g. `W20` or `2W6+3`. `zweck`: `probe`, `angriff`, `initiative`, `schaden`, `heilung` or `todeswurf` (death saving throw, since protocol package 1.1.0). |
 | `state` | `phase` and more | State of the round, after connecting and after every change. |
 | `start`, `szene`, `ende` | `titel`, `stufe` / `nummer`, `titel` / `grund` | Adventure begins, new scene, adventure ends. |
 | `meldung` | `art`, `text` | Result or hint: roll, check, fight, health, error. |
@@ -115,7 +115,7 @@ Field names and values are partly German (`gehoert`, `meldung`, `zweck`). They g
 ## Testing your own board or server
 
 ```sh
-pip install "arvling-protocol[validate] @ git+https://github.com/joe-akeem/arvling-board@protocol-v1.0.1#subdirectory=protocol"
+pip install "arvling-protocol[validate] @ git+https://github.com/joe-akeem/arvling-board@protocol-v1.1.0#subdirectory=protocol"
 ```
 
 ```python
@@ -129,7 +129,7 @@ for name, example in arvling_protocol.examples("server-to-box").items():
 For TypeScript there are generated types and the same examples (see [`protocol/README.md`](https://github.com/joe-akeem/arvling-board/tree/main/protocol#use)):
 
 ```sh
-npm install https://github.com/joe-akeem/arvling-board/releases/download/protocol-v1.0.1/arvling-protocol-1.0.1.tgz
+npm install https://github.com/joe-akeem/arvling-board/releases/download/protocol-v1.1.0/arvling-protocol-1.1.0.tgz
 ```
 
 The game server runs the same examples in its tests and checks every event it sends against the schemas. The online board feeds every example to its connection in its tests.
